@@ -1,0 +1,12 @@
+# Only needed on a machine without Visual Studio / the Windows SDK, where the Rust
+# toolchain is `stable-x86_64-pc-windows-gnu` and links with MinGW gcc.
+#
+# Copy this to `.cargo/config.toml` and point `linker` at your own gcc.exe. With winget
+# (`winget install BrechtSanders.WinLibs.POSIX.MSVCRT`) it lands somewhere like:
+#
+#   %LOCALAPPDATA%\Microsoft\WinGet\Packages\BrechtSanders.WinLibs.POSIX.MSVCRT_<hash>\mingw64\bin\gcc.exe
+#
+# The same directory holds windres.exe, which build.rs finds on its own to embed the
+# app icon. With an MSVC toolchain you need none of this - skip the file entirely.
+[target.x86_64-pc-windows-gnu]
+linker = "C:/path/to/mingw64/bin/gcc.exe"

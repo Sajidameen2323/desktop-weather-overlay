@@ -1,0 +1,27 @@
+#define IDI_APP 1
+
+IDI_APP ICON "icon.ico"
+
+1 VERSIONINFO
+FILEVERSION     0,2,0,0
+PRODUCTVERSION  0,2,0,0
+FILEOS          0x40004L
+FILETYPE        0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Desktop Weather"
+            VALUE "FileVersion",     "0.2.0.0"
+            VALUE "InternalName",    "desktop-weather"
+            VALUE "OriginalFilename","desktop-weather.exe"
+            VALUE "ProductName",     "Desktop Weather"
+            VALUE "ProductVersion",  "0.2.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
