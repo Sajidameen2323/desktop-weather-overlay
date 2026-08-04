@@ -15,7 +15,58 @@ plays over your desktop, click-through, while you keep working.
 Intensity runs 1-5, and the control panel restyles itself around the mode you pick -
 weather on the top row of the grid, seasons on the bottom.
 
-## Build and run
+## Just run it
+
+Download **[desktop-weather.exe](desktop-weather.exe)** (446 KB) and double-click it.
+Nothing to install: it is a single self-contained executable that imports only Windows
+system DLLs - no Rust runtime, no MinGW DLLs, no Visual C++ redistributable. Windows 10
+or 11, 64-bit.
+
+Because it is not code-signed, SmartScreen will show "Windows protected your PC" the
+first time - *More info* then *Run anyway*, or build it yourself below.
+
+Close the window to stop everything; it leaves nothing behind.
+
+## Building from source
+
+### 1. Install Rust
+
+Get `rustup`, which installs the compiler and Cargo:
+
+```bash
+winget install Rustlang.Rustup
+```
+
+Or download the installer from <https://rustup.rs>. Restart your terminal afterwards so
+`cargo` is on your PATH.
+
+### 2. Give the linker something to work with
+
+Rust does not ship a linker on Windows, so pick one of these:
+
+**MSVC (the default toolchain).** Install the Visual Studio Build Tools with the
+"Desktop development with C++" workload - several GB, but it is what `rustup` expects:
+
+```bash
+winget install Microsoft.VisualStudio.2022.BuildTools
+```
+
+**MinGW (smaller, no Visual Studio).** Install a GCC toolchain and tell rustup to use
+the GNU target:
+
+```bash
+winget install BrechtSanders.WinLibs.POSIX.MSVCRT
+```
+
+```bash
+rustup default stable-x86_64-pc-windows-gnu
+```
+
+winget does not put that GCC on your PATH, so copy `.cargo/config.toml.example` to
+`.cargo/config.toml` and point `linker` at your own `gcc.exe` (it lands under
+`%LOCALAPPDATA%\Microsoft\WinGet\Packages\BrechtSanders.WinLibs...\mingw64\bin`).
+
+### 3. Build
 
 ```bash
 cargo run --release
@@ -23,10 +74,9 @@ cargo run --release
 
 The release build matters - debug renders the same but pushes pixels far more slowly.
 
-This machine has no Visual Studio or Windows SDK, so the toolchain is
-`stable-x86_64-pc-windows-gnu` and `.cargo/config.toml` points the linker at the MinGW
-gcc installed via winget. On a machine with MSVC, delete `.cargo/config.toml` and it
-builds with the default toolchain.
+The app icon is embedded by `build.rs` using `windres`, which comes with the MinGW
+toolchain above. On a pure MSVC setup `windres` is absent, so the build prints a warning
+and produces a working executable with the default icon; everything else is identical.
 
 ## Staying out of the way
 
@@ -99,6 +149,7 @@ banks look like drifts instead of spikes.
 
 | File | Role |
 | --- | --- |
+| `desktop-weather.exe` | The prebuilt release binary offered above. Refresh it with `cargo build --release` and copy `target/release/desktop-weather.exe` over it |
 | `src/main.rs` | App state, both window procedures, frame pacing, fullscreen pause |
 | `src/canvas.rs` | The overlay's DIB and its primitives (streaks, dots, ellipses, glows, columns) |
 | `src/scene.rs` | The five simulations, ledge bookkeeping, all particle drawing |
